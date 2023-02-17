@@ -118,12 +118,26 @@ During one of its preprocessing steps, Paando utilizes a program called [Kraken2
 This section is formatted very similarly to [SRA accessions], as a line-wise list. The values on each line correspond to the name (and directory name) of a Kraken2 database to be used in foreign sequence filtration. For example, in the above config template, the names 'archaea', 'bacteria', 'viral', etc. are shown. This will instruct Paando to look in the database directory (db_directory) for folders called 'archaea', 'bacteria', 'viral', etc., which contain the Kraken2 databases used in the filtration step. The order in which these are listed is the order in which filtration will occur. Since the user likely does not have their own Kraken2 databases to supply, the next section of this documentation explains how to create them.
 
 ## Kraken2 databases
-The user can either supply their own Kraken2 databases or build them using Kraken2. It is not expected that a user has their own databases on hand, so a brief step-by-step guide for creating a database is shown here:
+The user can either supply their own Kraken2 databases or build them using Kraken2. It is not expected that a user has their own databases on hand, so a brief step-by-step guide for creating a database is shown here. **NOTE: This is only a very simple subset of [Kraken2's custom database guide](https://github.com/DerrickWood/kraken2/wiki/Manual#custom-databases). It absolutely does not cover all of Kraken2's database-building options, or do the package any justice. Once again, the user is urged to read more about the Kraken2 project, as it is quite a powerful tool**:
 1. From the Paando root directory, navigate to the Kraken2 folder
 ```
 cd external/kraken2-2.1.2/
 ```
-2. Execute the kraken2-build command to generate a database
+2. Execute the kraken2-build command to generate parameters for a database
 ```
 ./kraken2-build --download-library [LIBRARY] --db $DBNAME
+```
+  * ```$DBNAME``` is what the user would like to name the database (and its directory)
+  * ```[LIBRARY]``` is any one of the following options:
+    * archaea
+    * bacteria
+    * plasmid
+    * viral
+    * human
+    * fungi
+    * plant
+    * protozoa
+3. Finally, execute the kraken2-build command to create the database itself
+```
+./kraken2-build --build --db $DBNAME
 ```
