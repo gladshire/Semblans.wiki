@@ -1,5 +1,8 @@
-## Basic usage
-Paando can be executed by running the 'paando' binary located in **bin** following installation. If executed without any arguments, or with the '--help' argument, the user will be greeted with the following explanation of basic usage:
+Paando can be executed by running the 'paando' binary located in **bin** following installation. A typical Paando execution might look like:
+```
+paando --config path/to/config.ini --threads 8 --ram 8 --multi
+```
+If executed without any arguments, or with the '--help' argument, the user will be greeted with the following explanation of basic usage:
 ```
   ┌──────────────────────────────────────┐
   │  _____                      _        │                                                       
@@ -49,7 +52,7 @@ ARGUMENTS:
   * **postprocess** tells Paando to perform all steps following *de novo* assembly. These are, in order: removal of chimeric transcripts, clustering and removal of redundant transcripts, and finally the output of coding sequences and their translated products.
   * **all (default)** tells Paando to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the Paando will perform.
 
-* **-cfg / --config** (REQUIRED): This argument should be followed by the path to a config file that specifies options for Paando. A template config file is included with the current build.
+* **-cfg / --config** (REQUIRED): This argument should be followed by the path to a config file that specifies options for Paando. A template config file is included with the current build. The config file is explained in detail farther down this page.
 
 * **-t / --threads**: This argument should be followed by the number of threads the user would like to dedicate towards the Paando run. If not invoked, only one thread will be used. However, as many of the contained programs can be CPU-heavy, a one-thread Paando run could take a very long time. For more complex data, users might want to dedicate **at least 8 threads** to get reasonable runtimes.
 
