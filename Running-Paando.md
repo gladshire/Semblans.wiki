@@ -45,7 +45,7 @@ ARGUMENTS:
   -m,   --multi      Perform assembly from multiple SRA runs
   -h,   --help       Displays this help screen
 ```
-### Explanation of arguments and flags
+# Explanation of arguments and flags
 * **[COMMAND]**: Specifies which steps in the pipeline will be performed. This argument can be one of four options
   * **preprocess** tells Paando to perform all steps up to, but not including, assembly. These are, in order: quality analysis, error correction, trimming of adapter sequences, filtration of foreign reads, and removal of over-represented reads.
   * **assemble** tells Paando to perform only the *de novo* assembly step. Optionally, the user can include the '--multi' flag, which instructs Paando to perform a combined assembly from all read runs sharing the same organism name.
