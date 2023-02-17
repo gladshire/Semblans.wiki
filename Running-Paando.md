@@ -114,5 +114,16 @@ During one of its preprocessing steps, Paando utilizes a program called [Kraken2
 * **confidence_threshold**: This will specify the score threshold [0, 1] above which a read will be deemed 'foreign' by Paando and filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. A read's score is determined by the fraction of its number of k-mers that are found in a user-supplied database (described later) out of its total number of k-mers. This is a rather simplistic explanation which does not adequately explain what Kraken2 does, but for the purposes of describing Paando's functionality, it is sufficient.
 * **min_hit_groups**: This will specify the number of groups of overlapping k-mers required for a read to be considered 'foreign' and consequently filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. If the user desires a more thorough explanation of this option, they are encouraged to consult [Kraken2's documentation](https://github.com/DerrickWood/kraken2/wiki/Manual)
 * **db_directory**: This will specify the directory in which Paando can find the Kraken2 databases utilized in the foreign sequence filtration step. More information of Kraken2 databases is described in the next section of this documentation.
-## [Kraken filter order]
+## [Kraken2 filter order]
 This section is formatted very similarly to [SRA accessions], as a line-wise list. The values on each line correspond to the name (and directory name) of a Kraken2 database to be used in foreign sequence filtration. For example, in the above config template, the names 'archaea', 'bacteria', 'viral', etc. are shown. This will instruct Paando to look in the database directory (db_directory) for folders called 'archaea', 'bacteria', 'viral', etc., which contain the Kraken2 databases used in the filtration step. The order in which these are listed is the order in which filtration will occur. Since the user likely does not have their own Kraken2 databases to supply, the next section of this documentation explains how to create them.
+
+## Kraken2 databases
+The user can either supply their own Kraken2 databases or build them using Kraken2. It is not expected that a user has their own databases on hand, so a brief step-by-step guide for creating a database is shown here:
+1. From the Paando root directory, navigate to the Kraken2 folder
+```
+cd external/kraken2-2.1.2/
+```
+2. Execute the kraken2-build command to generate a database
+```
+./kraken2-build --download-library [LIBRARY] --db $DBNAME
+```
