@@ -46,21 +46,21 @@ ARGUMENTS:
   -h,   --help       Displays this help screen
 ```
 # Explanation of arguments and flags
-* **[COMMAND]**: Specifies which steps in the pipeline will be performed. This argument can be one of four options
-  * **preprocess** tells Paando to perform all steps up to, but not including, assembly. These are, in order: quality analysis, error correction, trimming of adapter sequences, filtration of foreign reads, and removal of over-represented reads.
-  * **assemble** tells Paando to perform only the *de novo* assembly step. Optionally, the user can include the '--multi' flag, which instructs Paando to perform a combined assembly from all read runs sharing the same organism name.
-  * **postprocess** tells Paando to perform all steps following *de novo* assembly. These are, in order: removal of chimeric transcripts, clustering and removal of redundant transcripts, and finally the output of coding sequences and their translated products.
-  * **all (default)** tells Paando to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the Paando will perform.
+* ```[COMMAND]```: Specifies which steps in the pipeline will be performed. This argument can be one of four options
+  * ```preprocess``` tells Paando to perform all steps up to, but not including, assembly. These are, in order: quality analysis, error correction, trimming of adapter sequences, filtration of foreign reads, and removal of over-represented reads.
+  * ```assemble``` tells Paando to perform only the *de novo* assembly step. Optionally, the user can include the '--multi' flag, which instructs Paando to perform a combined assembly from all read runs sharing the same organism name.
+  * ```postprocess``` tells Paando to perform all steps following *de novo* assembly. These are, in order: removal of chimeric transcripts, clustering and removal of redundant transcripts, and finally the output of coding sequences and their translated products.
+  * ```all``` **(default)** tells Paando to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the Paando will perform.
 
-* **-cfg / --config** (REQUIRED): This argument should be followed by the path to a config file that specifies options for Paando. A template config file is included with the current build. The config file is explained in detail farther down this page.
+* ```-cfg / --config``` **(REQUIRED)**: This argument should be followed by the path to a config file that specifies options for Paando. A template config file is included with the current build. The config file is explained in detail farther down this page.
 
-* **-t / --threads**: This argument should be followed by the number of threads the user would like to dedicate towards the Paando run. If not invoked, only one thread will be used. However, as many of the contained programs can be CPU-heavy, a one-thread Paando run could take a very long time. For more complex data, users might want to dedicate **at least 8 threads** to get reasonable runtimes.
+* ```-t / --threads```: This argument should be followed by the number of threads the user would like to dedicate towards the Paando run. If not invoked, only one thread will be used. However, as many of the contained programs can be CPU-heavy, a one-thread Paando run could take a very long time. For more complex data, users might want to dedicate **at least 8 threads** to get reasonable runtimes.
 
-* **-r / --ram**: This argument should be followed by the amount of RAM (in gigabytes) the user would like to dedicate towards the Paando run. If not invoked, only one gigabyte will be used. Again, many of the contained programs run far faster when given more RAM to work with. Especially for more complex data, users might want to dedicate **at least 8 GB of RAM** to get reasonable runtimes.
+* ```-r / --ram```: This argument should be followed by the amount of RAM (in gigabytes) the user would like to dedicate towards the Paando run. If not invoked, only one gigabyte will be used. Again, many of the contained programs run far faster when given more RAM to work with. Especially for more complex data, users might want to dedicate **at least 8 GB of RAM** to get reasonable runtimes.
 
-* **-m / --multi**: This flag should only be used if the user is running the **assemble** or **all (or leaving blank)** command. It will inform Paando that only one assembly should be performed for all short read runs sharing an organism name. For example, if five separate read files exist for *Drosophila melanogaster* and '--multi' is invoked, Paando will use all five read files to generate a single, representative *de novo* assembly for that organism. If not invoked, Paando will treat them separately, and perform five independent assemblies.
+* ```-m / --multi```: This flag should only be used if the user is running the **assemble** or **all (or leaving blank)** command. It will inform Paando that only one assembly should be performed for all short read runs sharing an organism name. For example, if five separate read files exist for *Drosophila melanogaster* and '--multi' is invoked, Paando will use all five read files to generate a single, representative *de novo* assembly for that organism. If not invoked, Paando will treat them separately, and perform five independent assemblies.
 
-* **-h / --help**: This flag will simply display the above-shown help screen.
+* ```-h / --help```: This flag will simply display the above-shown help screen.
 
 # The config file
 
@@ -101,19 +101,19 @@ plant
 The file is subdivided into four separate sections, the options within which are described below in detail:
 ## [General]
 This section in the config file contains mostly high-level options for running Paando. In order, these are explained here:
-* **project_name**: This will specify the name of the directory in which the Paando execution will store all input and output files produced in the pipeline.
-* **output_directory**: This will specify where Paando will store the project folder and its contained data on the machine. This can be anywhere, and does not necessarily have to be in the Paando root directory.
-* **ncbi_api_key**: This is where the user can enter their NCBI API key. API keys allow more frequent requests from the NCBI database. More information about NCBI API keys can be found [here](https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/)
-* **use_local_data**: (**NOT YET IMPLEMENTED**) Tells Paando to perform assembly for local RNA data files rather than retrieve them via accession number on NCBI.
-* **local_data_directory (Required if use_local_data = true)**: (**NOT YET IMPLEMENTED**) Tells Paando where the local data can be found for assembly if the user has opted to utilize their own data instead of NCBI's
-* **reference_proteome_path (REQUIRED)**: This will specify where Paando can find the reference proteome file for post-assembly steps. This is required for the chimera removal and generation of coding sequence steps. **This reference proteome must be a .fasta file supplied by the user**. Ideally, it will be a proteome for either the species being assembled, or a closely-related one.  
+* ```project_name```: This will specify the name of the directory in which the Paando execution will store all input and output files produced in the pipeline.
+* ```output_directory```: This will specify where Paando will store the project folder and its contained data on the machine. This can be anywhere, and does not necessarily have to be in the Paando root directory.
+* ```ncbi_api_key```: This is where the user can enter their NCBI API key. API keys allow more frequent requests from the NCBI database. More information about NCBI API keys can be found [here](https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/)
+* ```use_local_data```: (**NOT YET IMPLEMENTED**) Tells Paando to perform assembly for local RNA data files rather than retrieve them via accession number on NCBI.
+* ```local_data_directory``` **(REQUIRED if use_local_data = true)**: (**NOT YET IMPLEMENTED**) Tells Paando where the local data can be found for assembly if the user has opted to utilize their own data instead of NCBI's
+* ```reference_proteome_path``` **(REQUIRED)**: This will specify where Paando can find the reference proteome file for post-assembly steps. This is required for the chimera removal and generation of coding sequence steps. **This reference proteome must be a .fasta file supplied by the user**. Ideally, it will be a proteome for either the species being assembled, or a closely-related one.  
 ## [SRA accessions]
 The current release of Paando only allows the use of NCBI short-read run data, accessible by numbers such as *SRR21719547*. These can be obtained [here](https://www.ncbi.nlm.nih.gov/sra). In future releases, the user will have the option of supplying their own RNAseq data for *de novo* assembly. But in the current version, this section is how Paando will retrieve raw short-read data for assembly. The accession numbers should be formatted line-wise, as in the template config file. As an example, the **config.ini** above lists five SRA accessions, all for *Drosophila melanogaster*. When executed, Paando will retrieve the short-read data associated with these accession numbers directly from NCBI and base its assemblies upon them.
 ## [Kraken2 settings]
 During one of its preprocessing steps, Paando utilizes a program called [Kraken2](https://github.com/DerrickWood/kraken2) to filter out foreign reads. The last two sections of the config file are concerned with options for this filtration step. This section specifies a few of these:
-* **confidence_threshold**: This will specify the score threshold [0, 1] above which a read will be deemed 'foreign' by Paando and filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. A read's score is determined by the fraction of its number of k-mers that are found in a user-supplied database (described later) out of its total number of k-mers. This is a rather simplistic explanation which does not adequately explain what Kraken2 does, but for the purposes of describing Paando's functionality, it is sufficient.
-* **min_hit_groups**: This will specify the number of groups of overlapping k-mers required for a read to be considered 'foreign' and consequently filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. If the user desires a more thorough explanation of this option, they are encouraged to consult [Kraken2's documentation](https://github.com/DerrickWood/kraken2/wiki/Manual)
-* **db_directory**: This will specify the directory in which Paando can find the Kraken2 databases utilized in the foreign sequence filtration step. More information of Kraken2 databases is described in the next section of this documentation.
+* ```confidence_threshold```: This will specify the score threshold [0, 1] above which a read will be deemed 'foreign' by Paando and filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. A read's score is determined by the fraction of its number of k-mers that are found in a user-supplied database (described later) out of its total number of k-mers. This is a rather simplistic explanation which does not adequately explain what Kraken2 does, but for the purposes of describing Paando's functionality, it is sufficient.
+* ```min_hit_groups```: This will specify the number of groups of overlapping k-mers required for a read to be considered 'foreign' and consequently filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. If the user desires a more thorough explanation of this option, they are encouraged to consult [Kraken2's documentation](https://github.com/DerrickWood/kraken2/wiki/Manual)
+* ```db_directory```: This will specify the directory in which Paando can find the Kraken2 databases utilized in the foreign sequence filtration step. More information of Kraken2 databases is described in the next section of this documentation.
 ## [Kraken2 filter order]
 This section is formatted very similarly to [SRA accessions], as a line-wise list. The values on each line correspond to the name (and directory name) of a Kraken2 database to be used in foreign sequence filtration. For example, in the above config template, the names 'archaea', 'bacteria', 'viral', etc. are shown. This will instruct Paando to look in the database directory (db_directory) for folders called 'archaea', 'bacteria', 'viral', etc., which contain the Kraken2 databases used in the filtration step. The order in which these are listed is the order in which filtration will occur. Since the user likely does not have their own Kraken2 databases to supply, the next section of this documentation explains how to create them.
 
@@ -129,15 +129,16 @@ cd external/kraken2-2.1.2/
 ```
   * ```$DBNAME``` is what the user would like to name the database (and its directory)
   * ```[LIBRARY]``` is any one of the following options:
-    * archaea
-    * bacteria
-    * plasmid
-    * viral
-    * human
-    * fungi
-    * plant
-    * protozoa
+    * ```archaea```
+    * ```bacteria```
+    * ```plasmid```
+    * ```viral```
+    * ```human```
+    * ```fungi```
+    * ```plant```
+    * ```protozoa```
 3. Finally, execute the kraken2-build command to create the database itself
 ```
 ./kraken2-build --build --db $DBNAME
 ```
+Following these three steps will allow the user to quickly generate a Kraken2 database for the foreign read removal step of Paando. These databases will be based upon taxonomy information available on NCBI. For most purposes, this will be acceptable. In some special cases, however, a user might wish to build a database from taxonomy information different from that of NCBI. For these cases, please consult Kraken2's [special database guide](https://github.com/DerrickWood/kraken2/wiki/Manual#special-databases).
