@@ -64,7 +64,7 @@ ARGUMENTS:
 
 # The config file
 
-To enable easy terminal-based execution, Paando utilizes an INI config file for many of its more granular options. A template config file, **config.ini**, is included with Paando. The options contained within the config file are discussed here.
+To enable easy terminal-based execution, Paando utilizes an INI config file for many of its more granular options. A template config file, **config.ini**, is included with Paando. The options contained within the config file are discussed here. In future builds, Paando will abstract interaction with the config file from the user, but for now, it is required.
 
 The template config file looks like this:
 ```
@@ -99,7 +99,16 @@ human
 plant
 ```
 The file is subdivided into four separate sections, the options within which are described below in detail:
-## General
-## SRA accessions
-## Kraken2 settings
-## Kraken filter order
+## [General]
+This section in the config file contains mostly high-level options for running Paando. In order, these are explained here:
+* **project_name**: This will specify the name of the directory in which the Paando execution will store all input and output files produced in the pipeline.
+* **output_directory**: This will specify where Paando will store the project folder and its contained data on the machine. This can be anywhere, and does not necessarily have to be in the Paando root directory.
+* **ncbi_api_key**: This is where the user can enter their NCBI API key. API keys allow more frequent requests from the NCBI database. More information about NCBI API keys can be found [here](https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/)
+* **use_local_data**: (**NOT YET IMPLEMENTED**) Tells Paando to perform assembly for local RNA data files rather than retrieve them via accession number on NCBI.
+* **local_data_directory (Required if use_local_data = true)**: (**NOT YET IMPLEMENTED**) Tells Paando where the local data can be found for assembly if the user has opted to utilize their own data instead of NCBI's
+* **reference_proteome_path (REQUIRED)**: This will specify where Paando can find the reference proteome file for post-assembly steps. This is required for the chimera removal and generation of coding sequence steps. **This reference proteome must be a .fasta file supplied by the user**. Ideally, it will be a proteome for either the species being assembled, or a closely-related one.  
+## [SRA accessions]
+The current release of Paando only allows the use of NCBI short-read run data, accessible by numbers such as *SRR21719547*. These can be obtained [here](https://www.ncbi.nlm.nih.gov/sra). In future releases, the user will have the option of supplying their own RNAseq data for *de novo* assembly. But in the current version, this section is how Paando will retrieve raw short-read data for assembly. As an example, the template config file **config.ini** above lists five SRA accessions, all for *Drosophila melanogaster*. When executed, Paando will retrieve the short-read data associated with these accession numbers directly from NCBI and base its assemblies upon them.
+## [Kraken2 settings]
+The options in this section 
+## [Kraken filter order]
