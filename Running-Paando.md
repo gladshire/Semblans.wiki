@@ -110,5 +110,7 @@ This section in the config file contains mostly high-level options for running P
 ## [SRA accessions]
 The current release of Paando only allows the use of NCBI short-read run data, accessible by numbers such as *SRR21719547*. These can be obtained [here](https://www.ncbi.nlm.nih.gov/sra). In future releases, the user will have the option of supplying their own RNAseq data for *de novo* assembly. But in the current version, this section is how Paando will retrieve raw short-read data for assembly. As an example, the template config file **config.ini** above lists five SRA accessions, all for *Drosophila melanogaster*. When executed, Paando will retrieve the short-read data associated with these accession numbers directly from NCBI and base its assemblies upon them.
 ## [Kraken2 settings]
-The options in this section 
+During one of its preprocessing steps, Paando utilizes a program called [Kraken2](https://github.com/DerrickWood/kraken2) to filter out foreign reads. The last two sections of the config file are concerned with options for this filtration step. This section specifies a few of these:
+* **confidence_threshold**: This will specify the score threshold [0, 1] below which a read will be deemed 'foreign' by Paando and filtered out. A reads score is determined by the fraction of its number of k-mers that are found in a user-supplied database (described later) out of its total number of k-mers. This is a rather simplistic explanation which does not adequately explain what Kraken2 does, but for the purposes of describing Paando's functionality, it is sufficient.
+* **min_hit_groups**
 ## [Kraken filter order]
