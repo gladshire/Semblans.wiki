@@ -28,4 +28,12 @@ Paando employs a variety of powerful third-party tools in its pipeline. The user
 
 # External libraries
 
-In addition
+In addition to external packages, Paando employs external C++ libraries for many of its under-the-hood operations. These are listed below:
+
+* **[Boost Libraries](https://www.boost.org/doc/libs/)**
+  * [Filesystem](https://www.boost.org/doc/libs/1_81_0/libs/filesystem/doc/index.htm)
+  * [System](https://www.boost.org/doc/libs/1_65_0/libs/system/doc/index.html)
+  * [Regex](https://www.boost.org/doc/libs/1_81_0/libs/regex/doc/html/index.html)
+  * [DLL](https://www.boost.org/doc/libs/1_81_0/doc/html/boost_dll.html)
+* **[rapidXML](https://rapidxml.sourceforge.net/)
+* **[libconfini](https://madmurphy.github.io/libconfini/html/index.html)
