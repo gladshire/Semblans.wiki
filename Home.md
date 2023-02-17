@@ -14,16 +14,16 @@ Paando employs a variety of powerful third-party tools in its pipeline. The user
   * Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.
 * **[Kraken2](https://github.com/DerrickWood/kraken2)**
   * Wood, D.E., Lu, J. & Langmead, B. Improved metagenomic analysis with Kraken 2. Genome Biol 20, 257 (2019). https://doi.org/10.1186/s13059-019-1891-0
-* **[Trinity](https://github.com/trinityrnaseq/trinityrnaseq)
+* **[Trinity](https://github.com/trinityrnaseq/trinityrnaseq)**
   * Haas, B., Papanicolaou, A., Yassour, M. et al. De novo transcript sequence reconstruction from RNA-seq using the Trinity platform for reference generation and analysis. Nat Protoc 8, 1494–1512 (2013). https://doi.org/10.1038/nprot.2013.084
-* **[Salmon](https://combine-lab.github.io/salmon/)
+* **[Salmon](https://combine-lab.github.io/salmon/)**
   * Patro, R., Duggal, G., Love, M. I., Irizarry, R. A., & Kingsford, C. (2017). Salmon provides fast and bias-aware quantification of transcript expression. Nature Methods.
-* **[Corset](https://github.com/Oshlack/Corset)
+* **[Corset](https://github.com/Oshlack/Corset)**
   * Davidson, N.M., Oshlack, A. Corset: enabling differential gene expression analysis for de novoassembled transcriptomes. Genome Biol 15, 410 (2014). https://doi.org/10.1186/s13059-014-0410-6
-* **[TransDecoder](https://github.com/TransDecoder/TransDecoder)
+* **[TransDecoder](https://github.com/TransDecoder/TransDecoder)**
   * Haas, BJ. https://github.com/TransDecoder/TransDecoder
-* **[SRA-Tools](https://github.com/ncbi/sra-tools)
-* **[BLAST+](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)
+* **[SRA-Tools](https://github.com/ncbi/sra-tools)**
+* **[BLAST+](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)**
   * Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL. BLAST+: architecture and applications. BMC Bioinformatics. 2009 Dec 15;10:421. doi: 10.1186/1471-2105-10-421. PMID: 20003500; PMCID: PMC2803857.
 
 # External libraries
