@@ -35,5 +35,5 @@ In addition to external packages, Paando employs external C++ libraries for many
   * [System](https://www.boost.org/doc/libs/1_65_0/libs/system/doc/index.html)
   * [Regex](https://www.boost.org/doc/libs/1_81_0/libs/regex/doc/html/index.html)
   * [DLL](https://www.boost.org/doc/libs/1_81_0/doc/html/boost_dll.html)
-* **[rapidXML](https://rapidxml.sourceforge.net/)
-* **[libconfini](https://madmurphy.github.io/libconfini/html/index.html)
+* **[rapidXML](https://rapidxml.sourceforge.net/)**
+* **[libconfini](https://madmurphy.github.io/libconfini/html/index.html)**
