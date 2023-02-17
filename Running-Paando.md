@@ -60,4 +60,46 @@ ARGUMENTS:
 
 * **-m / --multi**: This flag should only be used if the user is running the **assemble** or **all (or leaving blank)** command. It will inform Paando that only one assembly should be performed for all short read runs sharing an organism name. For example, if five separate read files exist for *Drosophila melanogaster* and '--multi' is invoked, Paando will use all five read files to generate a single, representative *de novo* assembly for that organism. If not invoked, Paando will treat them separately, and perform five independent assemblies.
 
-* **-h / --help**: This flag will simply display the above-shown help screen. 
+* **-h / --help**: This flag will simply display the above-shown help screen.
+
+# The config file
+
+To enable easy terminal-based execution, Paando utilizes an INI config file for many of its more granular options. A template config file, **config.ini**, is included with Paando. The options contained within the config file are discussed here.
+
+The template config file looks like this:
+```
+[General]
+project_name = project
+output_directory = ./
+ncbi_api_key = 
+stop_after_preprocess = false
+stop_after_assembly = false
+use_local_data = false
+local_data_directory = 
+reference_proteome_path = 
+
+[SRA accessions]
+SRR21719547
+SRR21719548
+SRR21719549
+SRR21719550
+SRR21719551
+
+[Kraken2 settings]
+confidence_threshold = 0.2
+min_hit_groups = 2
+db_directory = 
+
+[Kraken2 filter order]
+archaea
+bacteria
+viral
+fungi
+human
+plant
+```
+The file is subdivided into four separate sections, the options within which are described below in detail:
+## General
+## SRA accessions
+## Kraken2 settings
+## Kraken filter order
