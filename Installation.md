@@ -1,4 +1,4 @@
-## Installation
+## Installing Paando
 
 To install Paando, clone the repository into whichever directory you would like to store it:
 ```
