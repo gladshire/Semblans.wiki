@@ -39,11 +39,12 @@ ARGUMENTS:
     postprocess      Performs post-assembly steps only
     all (default)    Performs all steps in pipeline
 
-  -cfg, --config     Specifies path to configuration file (REQUIRED)
-  -t,   --threads    Specifies number of threads/CPU cores to employ
-  -r,   --ram        Specifies ammount of memory/RAM (GB) to dedicate
-  -m,   --multi      Perform assembly from multiple SRA runs
-  -h,   --help       Displays this help screen
+  -cfg, --config               Specifies path to configuration file (REQUIRED)
+  -t,   --threads              Specifies number of threads/CPU cores to employ
+  -r,   --ram                  Specifies ammount of memory/RAM (GB) to dedicate
+  -m,   --multi                Perform assembly from multiple SRA runs
+  -i,   --retain-intermediates Retain all intermediate files
+  -h,   --help                 Displays this help screen
 ```
 # Explanation of arguments and flags
 * ```[COMMAND]```: Specifies which steps in the pipeline will be performed. This argument can be one of four options
@@ -59,6 +60,8 @@ ARGUMENTS:
 * ```-r / --ram```: This argument should be followed by the amount of RAM (in gigabytes) the user would like to dedicate towards the Paando run. If not invoked, only one gigabyte will be used. Again, many of the contained programs run far faster when given more RAM to work with. Especially for more complex data, users might want to dedicate **at least 8 GB of RAM** to get reasonable runtimes.
 
 * ```-m / --multi```: This flag should only be used if the user is running the **assemble** or **all (or leaving blank)** command. It will inform Paando that only one assembly should be performed for all short read runs sharing an organism name. For example, if five separate read files exist for *Drosophila melanogaster* and '--multi' is invoked, Paando will use all five read files to generate a single, representative *de novo* assembly for that organism. If not invoked, Paando will treat them separately, and perform five independent assemblies.
+
+* ```-i / --retain-intermediates```: This flag tells Paando whether to keep or discard intermediate files in the assembly pipeline. If included, Paando will not delete any intermediates. By default, all intermediate files are deleted for space-saving purposes.
 
 * ```-h / --help```: This flag will simply display the above-shown help screen.
 
