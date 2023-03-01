@@ -25,6 +25,8 @@ Paando employs a variety of powerful third-party tools in its pipeline. The user
 * **[SRA-Tools](https://github.com/ncbi/sra-tools)**
 * **[BLAST+](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)**
   * Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL. BLAST+: architecture and applications. BMC Bioinformatics. 2009 Dec 15;10:421. doi: 10.1186/1471-2105-10-421. PMID: 20003500; PMCID: PMC2803857.
+* **[Diamond](https://github.com/bbuchfink/diamond)**
+  * Buchfink B, Reuter K, Drost HG, "Sensitive protein alignments at tree-of-life scale using DIAMOND", Nature Methods 18, 366–368 (2021). [doi:10.1038/s41592-021-01101-x](https://doi.org/10.1038/s41592-021-01101-x)
 
 # External libraries
 
