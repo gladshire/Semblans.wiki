@@ -79,10 +79,11 @@ output_directory = ./
 ncbi_api_key = 
 stop_after_preprocess = false
 stop_after_assembly = false
-use_local_data = false
 local_data_directory = 
 reference_proteome_path = 
 log_file = 
+
+[Local files]
 
 [SRA accessions]
 SRR21719547
@@ -110,10 +111,20 @@ This section in the config file contains mostly high-level options for running P
 * ```project_name```: This will specify the name of the directory in which the Paando execution will store all input and output files produced in the pipeline.
 * ```output_directory```: This will specify where Paando will store the project folder and its contained data on the machine. This can be anywhere, and does not necessarily have to be in the Paando root directory.
 * ```ncbi_api_key```: This is where the user can enter their NCBI API key. API keys allow more frequent requests from the NCBI database. More information about NCBI API keys can be found [here](https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/)
-* ```use_local_data```: (**NOT YET IMPLEMENTED**) Tells Paando to perform assembly for local RNA data files rather than retrieve them via accession number on NCBI.
-* ```local_data_directory``` **(REQUIRED if use_local_data = true)**: (**NOT YET IMPLEMENTED**) Tells Paando where the local data can be found for assembly if the user has opted to utilize their own data instead of NCBI's
+* ```local_data_directory``` Tells Paando the directory where a user's local data can be found for assembly 
 * ```reference_proteome_path``` **(REQUIRED)**: This will specify where Paando can find the reference proteome file for post-assembly steps. This is required for the chimera removal and generation of coding sequence steps. **This reference proteome must be a .fasta file supplied by the user**. Ideally, it will be a proteome for either the species being assembled, or a closely-related one.
 * ```log_file``` **(REQUIRED)**: This will specify where Paando will create and output its log file for the most recent run.
+## [Local files]
+If the user has local sequence data for which they want to assemble a transcriptome, they must specify the names of the .FASTQ files here. Do not forget to specify the directory in which these files can be found. **This section should contain filenames only, and not include their paths**. Individual sequence runs should be specified line-wise. The format for local file specification is shown below:
+* **For single-end data:** Write **ONLY** the name of your local sequence file
+* **For paired-end data:** Write the name of the forward end file and the name of the reverse end file, separated by a single space.
+Example:
+```
+[Local files]
+Local_single_end.fq
+Local_paired_end_1.fq Local_paired_end_2.fq
+```
+
 ## [SRA accessions]
 The current release of Paando only allows the use of NCBI short-read run data, accessible by numbers such as *SRR21719547*. These can be obtained [here](https://www.ncbi.nlm.nih.gov/sra). In future releases, the user will have the option of supplying their own RNAseq data for *de novo* assembly. But in the current version, this section is how Paando will retrieve raw short-read data for assembly. The accession numbers should be formatted line-wise, as in the template config file. As an example, the **config.ini** above lists five SRA accessions, all for *Drosophila melanogaster*. When executed, Paando will retrieve the short-read data associated with these accession numbers directly from NCBI and base its assemblies upon them.
 ## [Kraken2 settings]
