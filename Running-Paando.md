@@ -160,3 +160,13 @@ cd external/kraken2-2.1.2/
 ./kraken2-build --build --db $DBNAME
 ```
 Following these three steps will allow the user to quickly generate a Kraken2 database for the foreign read removal step of Paando. These databases will be based upon taxonomy information available on NCBI. For most purposes, this will be acceptable. In some special cases, however, a user might wish to build a database from taxonomy information different from that of NCBI. For these cases, please consult Kraken2's [special database guide](https://github.com/DerrickWood/kraken2/wiki/Manual#special-databases).
+
+# Reference proteome
+
+To detect and remove chimera reads, Paando must compare its assembled transcriptome to an external dataset. This is a **user-provided** FASTA reference proteome, ideally sequenced from the organism for which Paando is assembling the transcriptome. In cases where proteomes cannot be obtained for the desired organism, proteomes from closely related organisms should be sufficient.
+
+Reference proteomes are available for download from several online databases, such as the following:
+
+- **UniProt:** https://www.uniprot.org/proteomes?query=*
+- **Ensembl:** https://useast.ensembl.org/index.html
+- **European Bioinformatics Institute:** https://ftp.ebi.ac.uk/pub/databases/reference_proteomes/QfO/
