@@ -77,8 +77,6 @@ The template config file looks like this:
 project_name = project
 output_directory = ./
 ncbi_api_key = 
-stop_after_preprocess = false
-stop_after_assembly = false
 local_data_directory = 
 reference_proteome_path = 
 log_file = 
