@@ -167,6 +167,6 @@ To detect and remove chimera reads, Paando must compare its assembled transcript
 
 Reference proteomes are available for download from several online databases, such as the following:
 
-- (UniProt)[https://www.uniprot.org/proteomes?query=*]
-- (Ensembl)[https://useast.ensembl.org/index.html]
-- (European Bioinformatics Institute)[https://ftp.ebi.ac.uk/pub/databases/reference_proteomes/QfO/]
+- [**UniProt**](https://www.uniprot.org/proteomes?query=*)
+- [**Ensembl**](https://useast.ensembl.org/index.html)
+- [**European Bioinformatics Institute**](https://ftp.ebi.ac.uk/pub/databases/reference_proteomes/QfO/)
