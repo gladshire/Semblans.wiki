@@ -53,7 +53,7 @@ ARGUMENTS:
   * ```preprocess``` tells Paando to perform all steps up to, but not including, assembly. These are, in order: quality analysis, error correction, trimming of adapter sequences, filtration of foreign reads, and removal of over-represented reads.
   * ```assemble``` tells Paando to perform only the *de novo* assembly step. Optionally, the user can include the '--multi' flag, which instructs Paando to perform a combined assembly from all read runs sharing the same organism name.
   * ```postprocess``` tells Paando to perform all steps following *de novo* assembly. These are, in order: removal of chimeric transcripts, clustering and removal of redundant transcripts, and finally the output of coding sequences and their translated products.
-  * ```all``` **(default)** tells Paando to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the Paando will perform.
+  * ```all``` **(default)** tells Paando to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the command Paando will perform.
 
 * ```-cfg / --config``` **(REQUIRED)**: This argument should be followed by the path to a config file that specifies options for Paando. A template config file is included with the current build. The config file is explained in detail farther down this page.
 
