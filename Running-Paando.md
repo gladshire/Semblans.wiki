@@ -83,6 +83,15 @@ local_data_directory =
 reference_proteome_path = 
 log_file = 
 
+[Pipeline]
+pre_quality_check = true
+error_correction = true
+trim_adapter_seqs = true
+filter_foreign_reads = true
+remove_overrepresented = true
+remove_chimera_reads = true
+cluster_filtering = true
+
 [Local files]
 
 [SRA accessions]
@@ -114,6 +123,8 @@ This section in the config file contains mostly high-level options for running P
 * ```local_data_directory``` Tells Paando the directory where a user's local data can be found for assembly 
 * ```reference_proteome_path``` **(REQUIRED)**: This will specify where Paando can find the reference proteome file for post-assembly steps. This is required for the chimera removal and generation of coding sequence steps. **This reference proteome must be a .fasta file supplied by the user**. Ideally, it will be a proteome for either the species being assembled, or a closely-related one. More information on obtaining reference proteomes is outlined [here](#reference-proteome)
 * ```log_file``` **(REQUIRED)**: This will specify where Paando will create and output its log file for the most recent run.
+## [Pipeline]
+This section allows the user to specify which steps of the assembly pipeline Paando will perform. The fields in this section correspond to pipeline steps, and are shown in order. If **'true'** is indicated for a given step, Paando will include said step in its assembly process. If **'false'** is indicated, Paando will skip that step. For example, if a user wishes for Paando to skip the filtration of foreign sequences performed by Kraken2, they can edit their configuration file by specifying 'false' after the equality sign in the 'filter_foreign_reads' field.
 ## [Local files]
 If the user has local sequence data for which they want to assemble a transcriptome, they must specify the names of the .FASTQ files here. Do not forget to specify the directory in which these files can be found. **This section should contain filenames only, and not include their paths**. Individual sequence runs should be specified line-wise. The format for local file specification is shown below:
 * **For single-end data:** Write **ONLY** the name of your local sequence file
