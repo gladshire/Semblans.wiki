@@ -163,7 +163,13 @@ Following these three steps will allow the user to quickly generate a Kraken2 da
 
 # Reference proteome
 
-To detect and remove chimera reads, Paando must compare its assembled transcriptome to an external dataset. This is a **user-provided** FASTA reference proteome, ideally sequenced from the organism for which Paando is assembling the transcriptome. In cases where proteomes cannot be obtained for the desired organism, proteomes from closely related organisms should be sufficient.
+To detect and remove chimera reads, Paando must compare its assembled transcriptome to an external dataset. This is a **user-provided** FASTA reference proteome, the path to which must be specified in the user's configuration (.INI) file. Ideally, the proteome used should be sequenced from the organism for which Paando is assembling the transcriptome. However, In cases where proteomes cannot be obtained for the desired organism, proteomes from closely related organisms should be sufficient.
+
+To maximize Paando's accuracy, the user can obtain several proteome files, combine the sequence data therein into a single, larger file, and utilize the larger file as Paando's reference proteome. This can be done by simply copy-pasting the information, or, via terminal, executing the following command:
+```
+cat proteome_1.fasta proteome_2.fasta proteome_3.fasta > combined_proteome.fasta
+``` 
+The above command directs the computer to output the text data from the three proteome files. But instead of printing the data on screen, the output is directed to a new file, 'combined_proteome.fasta'. 
 
 Reference proteomes are available for download from several online databases, such as the following:
 
