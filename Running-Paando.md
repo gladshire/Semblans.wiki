@@ -91,13 +91,18 @@ remove_chimera_reads = true
 cluster_filtering = true
 
 [Local files]
+# Local_single_end.fq
+# Local_paired_end_1.fq Local_paired_end_2.fq
 
 [SRA accessions]
-SRR21719547
-SRR21719548
-SRR21719549
-SRR21719550
-SRR21719551
+# SRR21719547
+# SRR21719548
+# SRR21719549
+# SRR21719550
+# SRR21719551
+
+[Assembly groups]
+# AssemblyFilePrefix = SRR21719547, SRR21719548, SRR21719549
 
 [Kraken2 settings]
 confidence_threshold = 0.2
@@ -127,15 +132,13 @@ This section allows the user to specify which steps of the assembly pipeline Paa
 If the user has local sequence data for which they want to assemble a transcriptome, they must specify the names of the .FASTQ files here. Do not forget to specify the directory in which these files can be found. **This section should contain filenames only, and not include their paths**. Individual sequence runs should be specified line-wise. The format for local file specification is shown below:
 * **For single-end data:** Write **ONLY** the name of your local sequence file
 * **For paired-end data:** Write the name of the forward end file and the name of the reverse end file, separated by a single space.
-Example:
-```
-[Local files]
-Local_single_end.fq
-Local_paired_end_1.fq Local_paired_end_2.fq
-```
 
 ## [SRA accessions]
-The current release of Paando only allows the use of NCBI short-read run data, accessible by numbers such as *SRR21719547*. These can be obtained [here](https://www.ncbi.nlm.nih.gov/sra). In future releases, the user will have the option of supplying their own RNAseq data for *de novo* assembly. But in the current version, this section is how Paando will retrieve raw short-read data for assembly. The accession numbers should be formatted line-wise, as in the template config file. As an example, the **config.ini** above lists five SRA accessions, all for *Drosophila melanogaster*. When executed, Paando will retrieve the short-read data associated with these accession numbers directly from NCBI and base its assemblies upon them.
+Paando allows the use of NCBI short-read run data, accessible by numbers such as *SRR21719547*. These can be obtained [here](https://www.ncbi.nlm.nih.gov/sra). This section specifies which online SRA runs Paando will retrieve raw short-read data for assembly. The accession numbers should be formatted line-wise, as in the template config file. As an example, the **config.ini** above lists five SRA accessions, all for *Drosophila melanogaster*. When executed, Paando will retrieve the short-read data associated with these accession numbers directly from NCBI and base its assemblies upon them.
+
+## [Assembly groups]
+In certain cases, such as when the user has sequence data from several different tissues of an organism, the user may wish to perform a single transcriptome assembly from several SRA runs. Paando allows this multi-SRA assembly, and this section is where the user can define SRA groups for such cases. The user can define however many groups they wish. Groups should be specified line-wise, as shown in the sample **config.ini**. The variable name to the left of the equality sign specifies the file name for the grouped assembly; the comma-separated entries to the right of the equality sign can either be SRA accessions or local .fastq files, and they specify which SRA runs should be grouped together during assembly. In the example shown above, Paando will produce a single, representative transcriptome assembly for the SRA runs with accessions *SRR21719547*, *SRR21719548*, and *SRR21719549*, and will name the assembly **AssemblyFilePrefix.Trinity.fasta**
+
 ## [Kraken2 settings]
 During one of its preprocessing steps, Paando utilizes a program called [Kraken2](https://github.com/DerrickWood/kraken2) to filter out foreign reads. The last two sections of the config file are concerned with options for this filtration step. This section specifies a few of these:
 * ```confidence_threshold```: This will specify the score threshold [0, 1] above which a read will be deemed 'foreign' by Paando and filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. A read's score is determined by the fraction of its number of k-mers that are found in a user-supplied database (described later) out of its total number of k-mers. This is a rather simplistic explanation which does not adequately explain what Kraken2 does, but for the purposes of describing Paando's functionality, it is sufficient.
