@@ -117,7 +117,7 @@ fungi
 human
 plant
 ```
-The file is subdivided into four separate sections, the options within which are described below in detail:
+The file is subdivided into several sections, the options within which are described below in detail:
 ## [General]
 This section in the config file contains mostly high-level options for running Paando. In order, these are explained here:
 * ```project_name```: This will specify the name of the directory in which the Paando execution will store all input and output files produced in the pipeline.
