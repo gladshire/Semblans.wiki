@@ -1,12 +1,12 @@
-# What is Paando?
+# What is Semblans?
 
-Paando a tool that enables the automatic assembly of de novo transcriptomes for non-model organisms.
+Semblans a tool that enables the automatic assembly of de novo transcriptomes for non-model organisms.
 
-Through the collation of several external packages and the leveraging of C++ data streaming performance, Paando streamlines the necessary pre-processing, quality control, assembly, and post-assembly steps, allowing a ‘hands-off’ assembly process without loss to versatility.
+Through the collation of several external packages and the leveraging of C++ data streaming performance, Semblans streamlines the necessary pre-processing, quality control, assembly, and post-assembly steps, allowing a ‘hands-off’ assembly process without loss to versatility.
 
 # External packages
 
-Paando employs a variety of powerful third-party tools in its pipeline. The user is encouraged to learn about these packages individually on their own time. These are listed below:
+Semblans employs a variety of powerful third-party tools in its pipeline. The user is encouraged to learn about these packages individually on their own time. These are listed below:
 
 * **[Rcorrector](https://github.com/mourisl/Rcorrector)**
   * Song, L., Florea, L. Rcorrector: efficient and accurate error correction for Illumina RNA-seq reads. GigaSci 4, 48 (2015). https://doi.org/10.1186/s13742-015-0089-y
@@ -30,7 +30,7 @@ Paando employs a variety of powerful third-party tools in its pipeline. The user
 
 # External libraries
 
-In addition to external packages, Paando employs external C++ libraries for many of its under-the-hood operations. These are listed below:
+In addition to external packages, Semblans employs external C++ libraries for many of its under-the-hood operations. These are listed below:
 
 * **[Boost Libraries](https://www.boost.org/doc/libs/)**
   * [Filesystem](https://www.boost.org/doc/libs/1_81_0/libs/filesystem/doc/index.htm)
