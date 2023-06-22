@@ -21,7 +21,7 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
 * **[Corset](https://github.com/Oshlack/Corset)**
   * Davidson, N.M., Oshlack, A. Corset: enabling differential gene expression analysis for de novoassembled transcriptomes. Genome Biol 15, 410 (2014). https://doi.org/10.1186/s13059-014-0410-6
 * **[TransDecoder](https://github.com/TransDecoder/TransDecoder)**
-  * Haas, BJ. https://github.com/TransDecoder/TransDecoder
+  * Haas, BJ. https://github.com/TransDecoder/TransDecoder, software version v5.7.0
 * **[SRA-Tools](https://github.com/ncbi/sra-tools)**
   * https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=software and the SRA Toolkit Development Team
 * **[BLAST+](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/)**
