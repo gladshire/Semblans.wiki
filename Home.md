@@ -31,7 +31,7 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
 * **[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)**
   * Andrews, S. (2010). FastQC:  A Quality Control Tool for High Throughput Sequence Data [Online]. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 * **[HMMER](hmmer.org)**
-  * Eddy et. al., hmmer.org
+  * Howard Hughes Medical Institute (2020), http://hmmer.org/, Software version: HMMER 3.3.2 (Nov 2020)
 * **[Panther DB, Scoring Tool](http://www.pantherdb.org/downloads/index.jsp)**
   * Paul D. Thomas, Dustin Ebert, Anushya Muruganujan, Tremayne Mushayahama, Laurent-Philippe Albou and Huaiyu Mi Protein Society. 2022;31(1):8-22. [doi:10.1002/pro.4218](https://onlinelibrary.wiley.com/doi/epdf/10.1002/pro.4218)
 
