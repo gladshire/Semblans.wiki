@@ -39,10 +39,11 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
 
 In addition to external packages, Semblans employs external C++ libraries for many of its under-the-hood operations. These are listed below:
 
-* **[Boost Libraries](https://www.boost.org/doc/libs/)**
+* **[Boost Libraries](https://www.boost.org/doc/libs/)** Software version: Boost 1.81.0
   * [Filesystem](https://www.boost.org/doc/libs/1_81_0/libs/filesystem/doc/index.htm)
   * [System](https://www.boost.org/doc/libs/1_65_0/libs/system/doc/index.html)
   * [Regex](https://www.boost.org/doc/libs/1_81_0/libs/regex/doc/html/index.html)
   * [DLL](https://www.boost.org/doc/libs/1_81_0/doc/html/boost_dll.html)
-* **[rapidXML](https://rapidxml.sourceforge.net/)**
-* **[libconfini](https://madmurphy.github.io/libconfini/html/index.html)**
+* **[rapidXML](https://rapidxml.sourceforge.net/)** Software version: RapidXML 1.13.0
+* **[libconfini](https://madmurphy.github.io/libconfini/html/index.html)** Software version: libconfini 1.16.4
+* **[libcurl](https://curl.se/libcurl/)** Software version: Curl 8.1.2
