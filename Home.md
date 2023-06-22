@@ -11,7 +11,7 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
 * **[Rcorrector](https://github.com/mourisl/Rcorrector)**
   * Song, L., Florea, L. Rcorrector: efficient and accurate error correction for Illumina RNA-seq reads. GigaSci 4, 48 (2015). https://doi.org/10.1186/s13742-015-0089-y
 * **[Trimmomatic](https://github.com/timflutre/trimmomatic)**
-  * Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.
+  * Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170. https://doi.org/10.1093/bioinformatics/btu170
 * **[Kraken2](https://github.com/DerrickWood/kraken2)**
   * Wood, D.E., Lu, J. & Langmead, B. Improved metagenomic analysis with Kraken 2. Genome Biol 20, 257 (2019). https://doi.org/10.1186/s13059-019-1891-0
 * **[Trinity](https://github.com/trinityrnaseq/trinityrnaseq)**
