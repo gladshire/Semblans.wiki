@@ -32,7 +32,7 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
 * **[HMMER](hmmer.org)**
   * Eddy et. al., hmmer.org
 * **[Panther DB, Scoring Tool](http://www.pantherdb.org/downloads/index.jsp)**
-  * Paul D. Thomas, Dustin Ebert, Anushya Muruganujan, Tremayne Mushayahama, Laurent-Philippe Albou and Huaiyu Mi Protein Society. 2022;31(1):8-22. doi:10.1002/pro.4218
+  * Paul D. Thomas, Dustin Ebert, Anushya Muruganujan, Tremayne Mushayahama, Laurent-Philippe Albou and Huaiyu Mi Protein Society. 2022;31(1):8-22. [doi:10.1002/pro.4218](https://onlinelibrary.wiley.com/doi/epdf/10.1002/pro.4218)
 
 # External libraries
 
