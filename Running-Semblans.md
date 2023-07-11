@@ -1,6 +1,6 @@
 Semblans can be executed by running the 'semblans' binary located in **bin** following installation. A typical semblans execution might look like:
 ```
-semblans --config path/to/config.ini --threads 8 --ram 8 --multi
+semblans --config path/to/config.ini --threads 14 --ram 25 --multi
 ```
 If executed without any arguments, or with the '--help' argument, the user will be greeted with the following explanation of basic usage:
 ```
@@ -51,7 +51,7 @@ ARGUMENTS:
 
 * ```-t / --threads```: This argument should be followed by the number of threads the user would like to dedicate towards the Semblans run. If not invoked, only one thread will be used. However, as many of the contained programs can be CPU-heavy, a one-thread Semblans run could take a very long time. For more complex data, users might want to dedicate **at least 8 threads** to get reasonable runtimes.
 
-* ```-r / --ram```: This argument should be followed by the amount of RAM (in gigabytes) the user would like to dedicate towards the Semblans run. If not invoked, only one gigabyte will be used. Again, many of the contained programs run far faster when given more RAM to work with. Especially for more complex data, users might want to dedicate **at least 8 GB of RAM** to get reasonable runtimes.
+* ```-r / --ram```: This argument should be followed by the amount of RAM (in gigabytes) the user would like to dedicate towards the Semblans run. If not invoked, only one gigabyte will be used. **Users should dedicate at least as much RAM as the size of their smallest raw reads file.**
 
 * ```-m / --multi```: This flag should only be used if the user is running the **assemble** or **all (or leaving blank)** command. It will inform Semblans that only one assembly should be performed for all short read runs sharing an organism name. For example, if five separate read files exist for *Drosophila melanogaster* and '--multi' is invoked, Semblans will use all five read files to generate a single, representative *de novo* assembly for that organism. If not invoked, Semblans will treat them separately, and perform five independent assemblies.
 
