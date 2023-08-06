@@ -98,6 +98,23 @@ annotate_transcripts = true
 [Assembly groups]
 # AssemblyFilePrefix = SRR21719547, SRR21719548, SRR21719549
 
+[Rcorrector settings]
+kmer_length = 23
+max_corrections_per_kmer_window = 4
+weak_kmer_proportion_threshold = 0.95
+
+[Trimmomatic settings]
+adapter_seqs = Truseq_all
+max_allowed_seed_mismatch = 2
+min_score_paired = 30
+min_score_single = 10
+sliding_window_size = 4 
+sliding_window_min_quality = 5
+min_quality_leading = 5
+min_quality_trailing = 5
+min_read_length = 25
+cut_number_bp_from_front = 0
+
 [Kraken2 settings]
 confidence_threshold = 0.2
 min_hit_groups = 2
