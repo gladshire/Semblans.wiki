@@ -69,10 +69,14 @@ ncbi_api_key =
 local_data_directory = 
 reference_proteome_path = 
 log_file = 
-seqs_of_interest =
 assemble_seqs_of_interest =
 assemble_other_seqs =
 assemble_all_seqs = true
+serial_processing = false
+
+[Sequences of interest]
+# path/to/sequence_fasta_1.fa
+# path/to/sequence_fasta_2.fa
 
 [Pipeline]
 pre_quality_check = true
@@ -141,6 +145,9 @@ This section in the config file contains mostly high-level options for running S
 * ```assemble_seqs_of_interest```: This logical option tells Semblans whether to perform selective assembly with the reads that align closely with the provided sequence data specified in **seqs_of_interest**. If *true*, Semblans will perform a separate *de-novo* assembly for only the reads that align. If *false*, Semblans will not perform this separate assembly.
 * ```assemble_other_seqs```: This logical option tells Semblans whether to perform selective assembly with the reads that do not align with the provided sequence data specified in **seqs_of_interest**. If *true*, Semblans will perform a separate *de-novo* assembly for only the reads that do not align. If *false*, Semblans will not perform this separate assembly.
 * ```assemble_all_seqs```: This logical option tells Semblans whether to perform a global *de novo* assembly using all reads, regardless of whether they align to the provided sequence data. **The user should enter 'true' if they wish to perform global de novo assembly, regardless of whether sequences of interest have been defined.**
+* ```serial_processing```: This logical options tells Semblans whether to perform complete assemblies of the input data in series (completely assembling one before moving on to the next). By default, Semblans will perform a given step on all SRA runs before proceeding to the next step
+## [Sequence of interest]
+This section corresponds to the 'assemble_seqs_of_interest', and 'assemble_other_seqs' options in the previous section. This is where the user can specify paths to the FASTA files containing their "sequences of interest". Depending on their settings for these in the prior section, Semblans will attempt to map reads for each SRA run to these FASTAs and extract reads with high similarity for separate assembly. (Example: a user has specified an SRA accession for *Arabidopsis thaliana*, but only wishes to assemble its chloroplast transcripts. They should specify the path to a reference chloroplast FASTA file here, specify **true** for 'assembly_seqs_of_interest' in the [General] section (telling Semblans to assemble the chloroplast reads separately), and then specify **false** for both the 'assemble_other_seqs' and 'assemble_all_seqs' options (telling Semblans to not assemble non-chloroplast reads, and not assemble all reads in the SRA run, respectively).
 ## [Pipeline]
 This section allows the user to specify which steps of the assembly pipeline Semblans will perform. The fields in this section correspond to pipeline steps, and are shown in order. If **'true'** is indicated for a given step, Semblans will include said step in its assembly process. If **'false'** is indicated, Semblans will skip that step. For example, if a user wishes for Semblans to skip the filtration of foreign sequences performed by Kraken2, they can edit their configuration file by specifying 'false' after the equality sign in the 'filter_foreign_reads' field.
 ## [Local files]
