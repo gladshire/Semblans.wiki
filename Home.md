@@ -18,6 +18,8 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
   * Haas, B., Papanicolaou, A., Yassour, M. et al. De novo transcript sequence reconstruction from RNA-seq using the Trinity platform for reference generation and analysis. Nat Protoc 8, 1494–1512 (2013). https://doi.org/10.1038/nprot.2013.084
 * **[Salmon](https://combine-lab.github.io/salmon/)**
   * Patro, R., Duggal, G., Love, M. et al. Salmon provides fast and bias-aware quantification of transcript expression. Nat Methods 14, 417–419 (2017). https://doi.org/10.1038/nmeth.4197
+* **[STAR](https://github.com/alexdobin/STAR)**
+  * Dobin A, Davis CA, Schlesinger F, Drenkow J, Zaleski C, Jha S, Batut P, Chaisson M, Gingeras TR. STAR: ultrafast universal RNA-seq aligner. Bioinformatics. 2013 Jan 1;29(1):15-21. doi: 10.1093/bioinformatics/bts635. Epub 2012 Oct 25. PMID: 23104886; PMCID: PMC3530905.
 * **[Corset](https://github.com/Oshlack/Corset)**
   * Davidson, N.M., Oshlack, A. Corset: enabling differential gene expression analysis for de novoassembled transcriptomes. Genome Biol 15, 410 (2014). https://doi.org/10.1186/s13059-014-0410-6
 * **[TransDecoder](https://github.com/TransDecoder/TransDecoder)**
