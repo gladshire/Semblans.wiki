@@ -54,6 +54,8 @@ ARGUMENTS:
 
 * ```-f / --retain-intermediates```: This flag tells Semblans whether to keep or discard intermediate files in the assembly pipeline. If included, Semblans will not delete any intermediates. By default, all intermediate files are deleted for space-saving purposes.
 
+* ```-v / --verbose```: This flag will enable verbose output from Semblans, allowing output from all subprograms to be visible during runtime. By default, Semblans will mask the output of subprograms, instead only writing it to a run's log file.
+
 * ```-h / --help```: This flag will simply display the above-shown help screen.
 
 # The config file
