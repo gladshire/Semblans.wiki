@@ -52,7 +52,7 @@ ARGUMENTS:
 
 * ```-r / --ram```: This argument should be followed by the amount of RAM (in gigabytes) the user would like to dedicate towards the Semblans run. If not invoked, only one gigabyte will be used. **Users should dedicate at least as much RAM as the size of their largest raw reads input file.**
 
-* ```-i / --retain-intermediates```: This flag tells Semblans whether to keep or discard intermediate files in the assembly pipeline. If included, Semblans will not delete any intermediates. By default, all intermediate files are deleted for space-saving purposes.
+* ```-f / --retain-intermediates```: This flag tells Semblans whether to keep or discard intermediate files in the assembly pipeline. If included, Semblans will not delete any intermediates. By default, all intermediate files are deleted for space-saving purposes.
 
 * ```-h / --help```: This flag will simply display the above-shown help screen.
 
