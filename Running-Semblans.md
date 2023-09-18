@@ -133,6 +133,16 @@ viral
 fungi
 human
 plant
+
+[Alignment settings]
+use_blast_instead_of_diamond = false
+blastx_max_evalue = 0.001
+blastx_max_target_seqs = 25
+blastp_max_evalue = 10
+blastp_max_target_seqs = 1
+
+[STAR settings]
+max_maps_per_read = 10
 ```
 The file is subdivided into several sections, the options within which are described below in detail:
 ## [General]
@@ -189,6 +199,14 @@ During one of its preprocessing steps, Semblans utilizes a program called [Krake
 * ```db_directory```: This will specify the directory in which Semblans can find the Kraken2 databases utilized in the foreign sequence filtration step. More information of Kraken2 databases is described in the next section of this documentation.
 ## [Kraken2 filter order]
 This section is formatted very similarly to [SRA accessions], as a line-wise list. The values on each line correspond to the name (and directory name) of a Kraken2 database to be used in foreign sequence filtration. For example, in the above config template, the names 'archaea', 'bacteria', 'viral', etc. are shown. This will instruct Semblans to look in the database directory (db_directory) for folders called 'archaea', 'bacteria', 'viral', etc., which contain the Kraken2 databases used in the filtration step. The order in which these are listed is the order in which filtration will occur. **Many pre-built Kraken2 databases can be downloaded [here](https://benlangmead.github.io/aws-indexes/k2)**. The next section of this documentation also explains how to create them.
+## [Alignment settings]
+A number of postprocessing steps (chimera detection, coding sequence prediction) in the Semblans pipeline involve aligning assembled contigs to a FASTA reference. This section allows the user to tweak settings in the aligner to their needs.
+* ```use_blast_instead_of_diamond```: This will tell Semblans to perform all alignments using the native BLAST algorithm. **By default, Semblans uses [Diamond](https://github.com/bbuchfink/diamond), an aligner with significantly faster runtimes for proteins and translated DNA**. If the user instead wishes to use the native BLAST aligner, they should specify 'true' for this option.
+* ```blastx_max_evalue```: This will specify the maximum evalue for an alignment hit when performing BLASTX-like alignment, beyond which alignments will not be reported or considered.
+* ```blastx_max_target_seqs```: This will specify the maximum allowed number of reported alignments. The number of hits for an alignment job will not exceed this value.
+* ```blastp_max_evalue```: This will specify the maximum evalue for an alignment hit when performing BLASTP-like alignment, beyond which alignments will not be reported or considered.
+* ```blastp_max_target_seqs```: This will specify the maximum allowed number of reported alignments.
+The number of hits for an alignment job will not exceed this value.
 
 ## [Kraken2 databases]
 The user can either supply their own Kraken2 databases or build them using Kraken2. It is not expected that a user has their own databases on hand, so a brief step-by-step guide for creating a database is shown here. **NOTE: This is only a very simple subset of [Kraken2's custom database guide](https://github.com/DerrickWood/kraken2/wiki/Manual#custom-databases). It absolutely does not cover all of Kraken2's database-building options, or do the package any justice. Once again, the user is urged to read more about the Kraken2 project, as it is quite a powerful tool**:
