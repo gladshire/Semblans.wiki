@@ -4,7 +4,7 @@ To install Semblans, clone the repository into whichever directory you would lik
 ```
 git clone https://github.com/gladshire/Paando.git
 ```
-Once cloned, navigate into the Semblans root directory and execute its installation script. Please allow several minutes for installation.
+Once cloned, navigate into the Semblans root directory and execute its installation script. Please allow several minutes for installation. **NOTE: Semblans can perform annotation on assembled transcripts and uses the PANTHER functional protein database. However, by default Semblans will not download the database due to its size (~70Gb). Therefore, if the user wishes to perform annotation, they must include the ```--with-panther``` or ```-p``` flag when calling ```install.sh```**
 **install.sh**:
 ```
 ./install.sh
