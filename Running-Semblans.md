@@ -88,7 +88,7 @@ filter_foreign_reads = true
 remove_overrepresented = true
 remove_chimera_reads = true
 cluster_filtering = true
-annotate_transcripts = true
+annotate_transcripts = false
 
 [Local files]
 # Local_single_end.fq
