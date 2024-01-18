@@ -1,6 +1,10 @@
 ## Installing Semblans
 
-To install Semblans, clone the repository into whichever directory you would like to store it:
+There are two ways to install Semblans. The easiest way is to download the pre-built binaries [here](https://github.com/gladshire/Semblans/releases/tag/v1.0.0).
+
+Otherwise, if the user wishes build it from source, they can follow these steps:
+
+Clone the Semblans repository into whichever directory you would like to store it:
 ```
 git clone https://github.com/gladshire/Paando.git
 ```
