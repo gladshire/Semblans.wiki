@@ -6,7 +6,7 @@ Otherwise, if the user wishes build it from source, they can follow these steps:
 
 Clone the Semblans repository into whichever directory you would like to store it:
 ```
-git clone https://github.com/gladshire/Paando.git
+git clone https://github.com/gladshire/Semblans.git
 ```
 Once cloned, navigate into the Semblans root directory and execute its installation script. Please allow several minutes for installation.
 **install.sh**:
