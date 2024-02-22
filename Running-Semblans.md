@@ -300,16 +300,17 @@ Following these three steps will allow the user to quickly generate a Kraken2 da
 
 # Reference proteome
 
-To detect and remove chimera reads, Semblans must compare its assembled transcriptome to an external dataset. This is a **user-provided** FASTA reference proteome, the path to which must be specified in the user's configuration (.INI) file. Ideally, the proteome used should be sequenced from the organism for which Semblans is assembling the transcriptome. However, In cases where proteomes cannot be obtained for the desired organism, proteomes from closely related organisms should be sufficient.
+To detect and remove chimera reads, Semblans must compare its assembled transcriptome to an external dataset. This is a **user-provided** FASTA reference proteome, the path to which must be specified using the ```--ref-proteome``` flag in terminal for quick mode or in the config INI file for advanced mode. Ideally, the proteome used should be sequenced from the organism for which Semblans is assembling the transcriptome. However, In cases where proteomes cannot be obtained for the desired organism, proteomes from closely related organisms should be sufficient.
 
-To maximize Semblans's accuracy, the user can obtain several proteome files, combine the sequence data therein into a single, larger file, and utilize the larger file as Semblans's reference proteome. This can be done by simply copy-pasting the information, or, via terminal, executing the following command:
-```
-cat proteome_1.fasta proteome_2.fasta proteome_3.fasta > combined_proteome.fasta
-``` 
-The above command directs the computer to output the text data from the three proteome files. But instead of printing the data on screen, the output is directed to a new file, 'combined_proteome.fasta'. 
+Additionally, we have compiled several highly general, kingdom-level reference sets for the postprocess steps. These were compiled from the peptide sequences available through *Ensembl*, and are available for download here:
+
+[**Ensembl animal reference**](https://uofi.app.box.com/s/0rlp6q0u5uvc161mzbdr3c0xoiti63sk)
+[**Ensembl plant reference**](https://uofi.app.box.com/s/lvg7x2qrxvg8hfcmue9xv4y9t1rgfb48)
 
 Reference proteomes are available for download from several online databases, such as the following:
 
 - [**UniProt**](https://www.uniprot.org/proteomes?query=*)
 - [**Ensembl**](https://useast.ensembl.org/index.html)
+- [**Ensembl Plants**](https://plants.ensembl.org/index.html)
+- [**Ensembl Fungi**](https://fungi.ensembl.org/index.html)
 - [**European Bioinformatics Institute**](https://ftp.ebi.ac.uk/pub/databases/reference_proteomes/QfO/)
