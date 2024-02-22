@@ -74,7 +74,7 @@ ARGUMENTS:
 
 * ```-h / --help```: This flag will simply display the above-shown help screen.
 
-# Quick mode
+# Quick mode (No config file)
 
 If the user runs Semblans with the ```--left``` and ```--right``` flags, the pipeline will run with a set of default settings, defined as follows (For more information on these parameters, read about them in the section for Advanced Mode):
 * Every step of the pipeline runs, except final annotation
@@ -104,6 +104,8 @@ If the user runs Semblans with the ```--left``` and ```--right``` flags, the pip
     * blastx_max_target_seqs: 25
     * blastp_max_evalue: 10
     * blastp_max_target_seqs: 1
+
+
 # Advanced mode (The config file)
 
 To enable easy terminal-based execution, Semblans utilizes an INI config file for many of its more granular options. A template config file, **config.ini**, is included with Semblans. The options contained within the config file are discussed here. In future builds, Semblans will abstract interaction with the config file from the user, but for now, it is required.
