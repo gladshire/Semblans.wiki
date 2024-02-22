@@ -4,6 +4,12 @@ Semblans a tool that enables the automatic assembly of de novo transcriptomes fo
 
 Through the collation of several external packages and the leveraging of C++ data streaming performance, Semblans streamlines the necessary pre-processing, quality control, assembly, and post-assembly steps, allowing a ‘hands-off’ assembly process without loss to versatility.
 
+# Semblans workflow
+
+Shown here is a graphical representation of the Semblans pipeline's workflow.
+
+![](<a https://live.staticflickr.com/65535/53545551413_5bd8abc933_k.jpg)
+
 # External packages / databases
 
 Semblans employs a variety of powerful third-party tools in its pipeline. The user is encouraged to learn about these packages individually on their own time. These are listed below:
