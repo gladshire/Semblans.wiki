@@ -85,7 +85,7 @@ ARGUMENTS:
 
 # Quick mode (No config file)
 
-If the user runs Semblans with the ```--left``` and ```--right``` flags, the pipeline will run with a set of default settings. These were chosen to produce robust assemblies for most organisms, and generally favor quality over depth. In other words, they impose a fairly strict criteria when cleaning the reads, erring on the side of caution when filtering them. If the user data's sequencing depth is limited, they may want to specify a set of more conservative settings in Advanced Mode. However, for quick mode, the default set is defined as follows (For more information on these parameters, read about them in the section for Advanced Mode):
+If the user runs Semblans with the ```--left``` and ```--right``` flags, the pipeline will run with a set of default settings. These were chosen to produce robust assemblies for most organisms, and generally favor read quality over read quantity. In other words, they impose a fairly strict criteria during read cleaning, erring on the aggressive side when filtering them. If the user data has a limited number of reads, they may want to adjust the settings to be more tolerant via use of a configuration file (Advanced Mode). If the input data has a sufficient number of reads/spots (>20M), default settings should not cause issues. The default set is defined as follows (For more information on these parameters, read about them in the section for Advanced Mode):
 * Every step of the pipeline runs, except final annotation
 * **Error correction (Rcorrector) settings:**
     * kmer_length: 23
