@@ -8,7 +8,7 @@ Through the collation of several external packages and the leveraging of C++ dat
 
 Shown here is a graphical representation of the Semblans pipeline's workflow.
 
-![](<a https://live.staticflickr.com/65535/53545551413_5bd8abc933_k.jpg)
+![](https://live.staticflickr.com/65535/53545551413_5bd8abc933_k.jpg)
 
 # External packages / databases
 
