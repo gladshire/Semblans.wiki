@@ -1,6 +1,10 @@
 Semblans can be executed by running the 'semblans' binary located in **bin** following installation. A typical semblans execution might look like:
+* For quick mode:
 ```
-semblans --left path/to/leftReads.fq --right path/to/rightReads.fq --output-direct
+semblans --left path/to/leftReads.fq --right path/to/rightReads.fq --output path/to/output/folder/  --threads 16 --ram 80
+```
+* For advanced mode:
+```
 semblans --config path/to/config.ini --threads 16 --ram 80
 ```
 If executed without any arguments, or with the '--help' argument, the user will be greeted with the following explanation of basic usage:
