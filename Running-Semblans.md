@@ -1,5 +1,6 @@
 Semblans can be executed by running the 'semblans' binary located in **bin** following installation. A typical semblans execution might look like:
 ```
+semblans --left path/to/leftReads.fq --right path/to/rightReads.fq --output-direct
 semblans --config path/to/config.ini --threads 16 --ram 80
 ```
 If executed without any arguments, or with the '--help' argument, the user will be greeted with the following explanation of basic usage:
@@ -36,6 +37,8 @@ ARGUMENTS:
   -1/-2, --left/--right  Specifies simple mode.
                          Path to left/right read FASTQ(s) should follow the corresponding flags.
                          To specify multiple pairs of files, separate file paths with commas
+  -od, --output          Specifies path to where Semblans should place output files.
+                         Directory must already exist
   -kdb, --kraken-db      Specifies which Kraken databases to use during removal of foreign reads.
                          To specify multiple databases, separate their paths with commas.
                          If omitted, Semblans will skip foreign read filtration
@@ -59,6 +62,8 @@ ARGUMENTS:
   * ```all``` **(default)** tells Semblans to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the command Semblans will perform.
 
 * ```-1, -2 / --left, --right```: Tells Semblans to run in quick mode, without any config file. These arguments should be followed by the paths to the corresponding forward-/reverse-ended FASTQ(s). If specifying multiple runs, separate file paths by commas.
+
+* ```-od / --output```: Tells Semblans which directory will store output files. This argument should be followed by the path to the directory where the user wishes output data to be stored. This path must already exist.
 
 * ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas.
 
