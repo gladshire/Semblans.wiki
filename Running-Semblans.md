@@ -78,6 +78,8 @@ ARGUMENTS:
 
 * ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas.
 
+* ```-rp / --ref-proteome```: Tells Semblans which reference proteome to use for chimera detection and coding region prediction. This argument should be followed by the path to the desired reference proteome.
+
 * ```-cfg / --config```: Tells Semblans to run based on settings from config file. This argument should be followed by the path to a config file that specifies options for Semblans. A template config file is included with the current build. The config file is explained in detail farther down this page.
 
 * ```-t / --threads```: This argument should be followed by the number of threads the user would like to dedicate towards the Semblans run. If not invoked, only one thread will be used. However, as many of the contained programs can be CPU-heavy, a one-thread Semblans run could take a very long time. For more complex data, users might want to dedicate **at least 8 threads** to get reasonable runtimes.
