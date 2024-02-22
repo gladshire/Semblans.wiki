@@ -50,6 +50,8 @@ ARGUMENTS:
   -kdb, --kraken-db      Specifies which Kraken databases to use during removal of foreign reads.
                          To specify multiple databases, separate their paths with commas.
                          If omitted, Semblans will skip foreign read filtration
+  -rp, --reference-proteome  Specifies the reference proteome Semblans will use for chimera detection and coding sequence prediction.
+                             Only used in postprocess.
 
   -cfg, --config         Specifies config file mode.
                          Path to config file should follow this argument
