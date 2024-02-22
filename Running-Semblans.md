@@ -27,17 +27,29 @@ USAGE:
 ARGUMENTS:
 
   [COMMAND]
-    preprocess       Performs pre-assembly steps only
-    assemble         Performs de novo assembly step only
-    postprocess      Performs post-assembly steps only
-    all (default)    Performs all steps in pipeline
+    preprocess           Performs pre-assembly steps only
+    assemble             Performs de novo assembly step only
+    postprocess          Performs post-assembly steps only
+    all (default)        Performs all steps in pipeline
 
-  -cfg, --config               Specifies path to configuration file (REQUIRED)
-  -t,   --threads              Specifies number of threads/CPU cores to employ
-  -r,   --ram                  Specifies ammount of memory/RAM (GB) to dedicate
-  -f,   --retain               Prevents deletion of intermediate files in pipeline
-  -v,   --verbose              Prints all output from Semblans and sub-programs
-  -h,   --help                 Displays this help screen
+  [MODE]
+  -1/-2, --left/--right  Specifies simple mode.
+                         Path to left/right read FASTQ(s) should follow the corresponding flags.
+                         To specify multiple pairs of files, separate file paths with commas
+  -kdb, --kraken-db      Specifies which Kraken databases to use during removal of foreign reads.
+                         To specify multiple databases, separate their paths with commas.
+                         If omitted, Semblans will skip foreign read filtration
+
+  -cfg, --config         Specifies config file mode.
+                         Path to config file should follow this argument
+
+  [FLAGS]
+  -t,   --threads        Specifies number of threads/CPU cores to employ
+  -r,   --ram            Specifies ammount of memory/RAM (GB) to dedicate
+  -f,   --retain         Prevents deletion of intermediate files in pipeline
+  -v,   --verbose        Prints all output from Semblans and sub-programs
+  -h,   --help           Displays this help screen
+
 ```
 # Explanation of arguments and flags
 * ```[COMMAND]```: Specifies which steps in the pipeline will be performed. This argument can be one of four options
@@ -46,7 +58,11 @@ ARGUMENTS:
   * ```postprocess``` tells Semblans to perform all steps following *de novo* assembly. These are, in order: removal of chimeric transcripts, clustering and removal of redundant transcripts, and finally the output of coding sequences and their translated products.
   * ```all``` **(default)** tells Semblans to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the command Semblans will perform.
 
-* ```-cfg / --config``` **(REQUIRED)**: This argument should be followed by the path to a config file that specifies options for Semblans. A template config file is included with the current build. The config file is explained in detail farther down this page.
+* ```-1, -2 / --left, --right```: Tells Semblans to run in quick mode, without any config file. These arguments should be followed by the paths to the corresponding forward-/reverse-ended FASTQ(s). If specifying multiple runs, separate file paths by commas.
+
+* ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas.
+
+* ```-cfg / --config```: Tells Semblans to run based on settings from config file. This argument should be followed by the path to a config file that specifies options for Semblans. A template config file is included with the current build. The config file is explained in detail farther down this page.
 
 * ```-t / --threads```: This argument should be followed by the number of threads the user would like to dedicate towards the Semblans run. If not invoked, only one thread will be used. However, as many of the contained programs can be CPU-heavy, a one-thread Semblans run could take a very long time. For more complex data, users might want to dedicate **at least 8 threads** to get reasonable runtimes.
 
@@ -58,7 +74,37 @@ ARGUMENTS:
 
 * ```-h / --help```: This flag will simply display the above-shown help screen.
 
-# The config file
+# Quick mode
+
+If the user runs Semblans with the ```--left``` and ```--right``` flags, the pipeline will run with a set of default settings, defined as follows (For more information on these parameters, read about them in the section for Advanced Mode):
+* Every step of the pipeline runs, except final annotation
+* **Error correction (Rcorrector) settings:**
+    * kmer_length: 23
+    * max_corrections_per_kmer_window: 4
+    * weak_kmer_proportion_threshold: 0.95
+* **Adapter trimming (Trimmomatic) settings:**
+    * adapter_seqs: Truseq_all
+    * max_allowed_seed_mismatch: 2
+    * min_score_paired: 30
+    * min_score_single: 10
+    * sliding_window_size: 4
+    * sliding_window_min_quality: 5
+    * min_quality_leading: 5
+    * min_quality_trailing: 5
+    * min_read_length: 25
+    * cut_number_bp_from_front: 0
+* **Foreign sequence removal (Kraken2) settings:**
+    * confidence_threshold: 0.2
+    * min_base_quality: 0
+    * min_hit_groups: 2
+    * save_foreign_reads: true
+* **Alignment (Diamond/BLAST) settings:**
+    * use_blast_instead_of_diamond: false
+    * blastx_max_evalue: 0.001
+    * blastx_max_target_seqs: 25
+    * blastp_max_evalue: 10
+    * blastp_max_target_seqs: 1
+# Advanced mode (The config file)
 
 To enable easy terminal-based execution, Semblans utilizes an INI config file for many of its more granular options. A template config file, **config.ini**, is included with Semblans. The options contained within the config file are discussed here. In future builds, Semblans will abstract interaction with the config file from the user, but for now, it is required.
 
