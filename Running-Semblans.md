@@ -116,8 +116,7 @@ If the user runs Semblans with the ```--left``` and ```--right``` flags, the pip
 
 
 # Advanced mode (The config file)
-
-To enable easy terminal-based execution, Semblans utilizes an INI config file for many of its more granular options. A template config file, **config.ini**, is included with Semblans. The options contained within the config file are discussed here. In future builds, Semblans will abstract interaction with the config file from the user, but for now, it is required.
+If users want more control over the settings Semblans utilizes for subprograms, they can run Semblans in Advanced Mode. To do so, use the ```--config``` flag instead of ```--left / --right```, and supply the path to a Semblans .INI file containing desired settings. A template config file, **config.ini**, is included in the Semblans installation. The options contained within this config file are discussed here.
 
 The template config file looks like this:
 ```
@@ -125,7 +124,6 @@ The template config file looks like this:
 project_name = project
 output_directory = ./
 ncbi_api_key = 
-local_data_directory = 
 reference_proteome_path = 
 log_file = 
 assemble_seqs_of_interest =
@@ -148,8 +146,8 @@ cluster_filtering = true
 annotate_transcripts = false
 
 [Local files]
-# Local_single_end.fq
-# Local_paired_end_1.fq Local_paired_end_2.fq
+# /path/to/Local_single_end.fq
+# /path/to/Local_paired_end_1.fq /path/to/Local_paired_end_2.fq
 
 [SRA accessions]
 # SRR21719547
