@@ -305,6 +305,7 @@ To detect and remove chimera reads, Semblans must compare its assembled transcri
 Additionally, we have compiled several highly general, kingdom-level reference sets for the postprocess steps. These were compiled from the peptide sequences available through *Ensembl*, and are available for download here:
 
 [**Ensembl animal reference**](https://uofi.app.box.com/s/0rlp6q0u5uvc161mzbdr3c0xoiti63sk)
+
 [**Ensembl plant reference**](https://uofi.app.box.com/s/lvg7x2qrxvg8hfcmue9xv4y9t1rgfb48)
 
 Reference proteomes are available for download from several online databases, such as the following:
