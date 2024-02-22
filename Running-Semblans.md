@@ -5,7 +5,7 @@ If not utilizing a pre-compiled release, Semblans must be built and installed by
 Following installation, Semblans can be executed by running the 'semblans' binary located in **bin** following installation. A typical semblans execution might look like:
 * For quick mode:
 ```
-semblans --left path/to/leftReads.fq --right path/to/rightReads.fq --kraken-db path/to/db/ --output path/to/output/folder/ --threads 16 --ram 80
+semblans --left path/to/leftReads.fq --right path/to/rightReads.fq --kraken-db path/to/db/ --output path/to/output/folder/ --ref-proteome path/to/refProt.fa --threads 16 --ram 80
 ```
 * For advanced mode:
 ```
