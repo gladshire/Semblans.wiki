@@ -308,6 +308,8 @@ Additionally, we have compiled several highly general, kingdom-level reference s
 
 [**Ensembl plant reference**](https://uofi.app.box.com/s/lvg7x2qrxvg8hfcmue9xv4y9t1rgfb48)
 
+[**Ensembl fungi reference**](https://uofi.box.com/s/qc4nmun4apb0pik5fqxukn4qvn3wm943)
+
 Reference proteomes are available for download from several online databases, such as the following:
 
 - [**UniProt**](https://www.uniprot.org/proteomes?query=*)
