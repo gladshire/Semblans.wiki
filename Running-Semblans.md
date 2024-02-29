@@ -49,7 +49,7 @@ ARGUMENTS:
                          Directory must already exist
   -kdb, --kraken-db      Specifies which Kraken databases to use during removal of foreign reads.
                          To specify multiple databases, separate their paths with commas.
-                         If omitted, Semblans will skip foreign read filtration
+                         If omitted, Semblans will skip foreign read filtration.
   -rp, --ref-proteome    Specifies the reference proteome Semblans will use for
                          chimera detection and coding sequence prediction.
                          Only used during postprocessing.
@@ -76,7 +76,7 @@ ARGUMENTS:
 
 * ```-od / --output```: Tells Semblans which directory will store output files. This argument should be followed by the path to the directory where the user wishes output data to be stored. This path must already exist.
 
-* ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas.
+* ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. **Note that these databases specify what Semblans REMOVES, not what it RETAINS. For example, if the user specifies a Kraken database for plants, Semblans will filter out all reads recognized as plant.** This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas.
 
 * ```-rp / --ref-proteome```: Tells Semblans which reference proteome to use for chimera detection and coding region prediction. This argument should be followed by the path to the desired reference proteome.
 
@@ -257,12 +257,12 @@ Following error correction, Semblans utilizes a program called [Trimmomatic](htt
 * ```cut_number_bp_from_front```: This will specify a number of bases that will be trimmed from the 5' end of a read, regardless of their quality or whether they align to an adapter sequence.
 
 ## [Kraken2 settings]
-During one of its preprocessing steps, Semblans utilizes a program called [Kraken2](https://github.com/DerrickWood/kraken2) to filter out foreign reads. This section enables optional, granular settings for the Kraken2's execution:
+During one of its preprocessing steps, Semblans utilizes a program called [Kraken2](https://github.com/DerrickWood/kraken2) to filter out foreign reads. **Note that Kraken databases specify which sequences Semblans REMOVES, not which ones it RETAINS. For example, if the user specifies a Kraken database for plants, they can expect Semblans to filter out the sequences recognized as plant.** This section enables optional, granular settings for the Kraken2's execution:
 * ```confidence_threshold```: This will specify the score threshold [0, 1] above which a read will be deemed 'foreign' by Semblans and filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. A read's score is determined by the fraction of its number of k-mers that are found in a user-supplied database (described later) out of its total number of k-mers. This is a rather simplistic explanation which does not adequately explain what Kraken2 does, but for the purposes of describing Semblans' functionality, it is sufficient.
 * ```min_hit_groups```: This will specify the number of groups of overlapping k-mers required for a read to be considered 'foreign' and consequently filtered out. A higher value corresponds to a stricter definition of 'foreign', meaning fewer reads will be filtered out. If the user desires a more thorough explanation of this option, they are encouraged to consult [Kraken2's documentation](https://github.com/DerrickWood/kraken2/wiki/Manual)
 * ```db_directory```: This will specify the directory in which Semblans can find the Kraken2 databases utilized in the foreign sequence filtration step. More information of Kraken2 databases is described in the next section of this documentation.
 ## [Kraken2 filter order]
-This section is formatted very similarly to [SRA accessions], as a line-wise list. The values on each line correspond to the name (and directory name) of a Kraken2 database to be used in foreign sequence filtration. For example, in the above config template, the names 'archaea', 'bacteria', 'viral', etc. are shown. This will instruct Semblans to look in the database directory (db_directory) for folders called 'archaea', 'bacteria', 'viral', etc., which contain the Kraken2 databases used in the filtration step. The order in which these are listed is the order in which filtration will occur. **Many pre-built Kraken2 databases can be downloaded [here](https://benlangmead.github.io/aws-indexes/k2)**. The next section of this documentation also explains how to create them.
+This section is formatted very similarly to [SRA accessions], as a line-wise list. The values on each line correspond to the name (and directory name) of a Kraken2 database to be used in foreign sequence filtration. For example, in the above config template, the names 'archaea', 'bacteria', 'viral', etc. are shown. This will instruct Semblans to look in the database directory (db_directory) for folders called 'archaea', 'bacteria', 'viral', etc., which contain the Kraken2 databases used in the filtration step. **Sequences taxonomically recognized as belonging to a given database are filtered from the read data.** The order in which these are listed is the order in which filtration will occur. **Many pre-built Kraken2 databases can be downloaded [here](https://benlangmead.github.io/aws-indexes/k2)**. The next section of this documentation also explains how to create them.
 ## [Alignment settings]
 A number of postprocessing steps (chimera detection, coding sequence prediction) in the Semblans pipeline involve aligning assembled contigs to a FASTA reference. This section allows the user to tweak settings in the aligner to their needs.
 * ```use_blast_instead_of_diamond```: This will tell Semblans to perform all alignments using the native BLAST algorithm. **By default, Semblans uses [Diamond](https://github.com/bbuchfink/diamond), an aligner with significantly faster runtimes for proteins and translated DNA**. If the user instead wishes to use the native BLAST aligner, they should specify 'true' for this option.
