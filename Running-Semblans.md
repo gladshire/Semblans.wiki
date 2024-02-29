@@ -72,11 +72,11 @@ ARGUMENTS:
   * ```postprocess``` tells Semblans to perform all steps following *de novo* assembly. These are, in order: removal of chimeric transcripts, clustering and removal of redundant transcripts, and finally the output of coding sequences and their translated products.
   * ```all``` **(default)** tells Semblans to perform all of the above commands in sequence, beginning with data retrieval from NCBI and ending with generation of coding sequences and their protein products. If the **[COMMAND]** argument is left blank, this is the command Semblans will perform.
 
-* ```-1, -2 / --left, --right```: Tells Semblans to run in quick mode, without any config file. These arguments should be followed by the paths to the corresponding forward-/reverse-ended FASTQ(s). If specifying multiple runs, separate file paths by commas.
+* ```-1, -2 / --left, --right```: Tells Semblans to run in quick mode, without any config file. These arguments should be followed by the paths to the corresponding forward-/reverse-ended FASTQ(s). If specifying multiple runs, separate file paths by commas, no spaces **(Ex: --left /path/to/reads1_1.fq,/path/to/reads2_1.fq,... --right /path/to/reads1_2.fq,/path/to/reads2_2.fq,...)**
 
 * ```-od / --output```: Tells Semblans which directory will store output files. This argument should be followed by the path to the directory where the user wishes output data to be stored. This path must already exist.
 
-* ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. **Note that these databases specify what Semblans REMOVES, not what it RETAINS. For example, if the user specifies a Kraken database for plants, Semblans will filter out all reads recognized as plant.** This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas.
+* ```-kdb / --kraken-db```: Tells Semblans which Kraken databases to use during foreign sequence removal. **Note that these databases specify what Semblans REMOVES, not what it RETAINS. For example, if the user specifies a Kraken database for plants, Semblans will filter out all reads recognized as plant.** This argument should be followed by the path to the desired Kraken database. If specifying multiple databases, separate file paths by commas, no spaces **(Ex: --kraken-db /path/to/kraken_db1/,/path/to/kraken_db2/,/path/to/kraken_db3/...)**
 
 * ```-rp / --ref-proteome```: Tells Semblans which reference proteome to use for chimera detection and coding region prediction. This argument should be followed by the path to the desired reference proteome.
 
