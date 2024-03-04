@@ -8,7 +8,7 @@ Clone the Semblans repository into whichever directory you would like to store i
 ```
 git clone https://github.com/gladshire/Semblans.git
 ```
-Once cloned, navigate into the Semblans root directory and execute its installation script. Please allow several minutes for installation.
+Once cloned, navigate into the Semblans root directory and execute its installation script. It is important to run the script while in its directory. Please allow several minutes for installation.
 **install.sh**:
 ```
 ./install.sh
