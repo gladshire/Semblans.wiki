@@ -12,7 +12,7 @@ Shown here is a graphical representation of the Semblans pipeline's workflow.
 
 # External packages / databases
 
-Semblans employs a variety of powerful third-party tools in its pipeline. The user is encouraged to learn about these packages individually on their own time. These are listed below:
+The Semblans pipeline employs several powerful third-party tools. These are listed below:
 
 * **[Rcorrector](https://github.com/mourisl/Rcorrector)**
   * Song, L., Florea, L. Rcorrector: efficient and accurate error correction for Illumina RNA-seq reads. GigaSci 4, 48 (2015). https://doi.org/10.1186/s13742-015-0089-y
@@ -44,8 +44,6 @@ Semblans employs a variety of powerful third-party tools in its pipeline. The us
   * Paul D. Thomas, Dustin Ebert, Anushya Muruganujan, Tremayne Mushayahama, Laurent-Philippe Albou and Huaiyu Mi Protein Society. 2022;31(1):8-22. [doi:10.1002/pro.4218](https://onlinelibrary.wiley.com/doi/epdf/10.1002/pro.4218)
 
 # External libraries
-
-In addition to external packages, Semblans employs external C++ libraries for many of its under-the-hood operations. These are listed below:
 
 * **[Boost Libraries](https://www.boost.org/doc/libs/)** Software version: Boost 1.81.0
   * [Filesystem](https://www.boost.org/doc/libs/1_81_0/libs/filesystem/doc/index.htm)
