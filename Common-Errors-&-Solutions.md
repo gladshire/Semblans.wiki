@@ -14,3 +14,13 @@ curl -L https://cpanmin.us | perl - App::cpanminus
 cpanm install DB_File
 cpanm install URI::Escape
 ```
+
+## **Trinity unable to locate 'samtools', 'bowtie', or 'jellyfish', etc**
+
+This error is known to occasionally occur on clusters, and typically results from the node not having access to these programs' binaries. This can usually be fixed by including the following lines in whatever script or bash interface used to submit the job to the cluster:
+```
+module load samtools
+module load bowtie
+module load jellyfish
+...
+```
