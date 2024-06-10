@@ -1,6 +1,6 @@
 # Common Errors & Solutions
 
-The goal of this page is to provide some troubleshooting guidance for common user errors. As Semblans is essentially a framework wrapping several different bioinformatics packages, dependency errors can sometimes occur. While the local installation and calling of these external programs is largely abstracted from the user, troubleshooting will sometimes be necessary. The following page documents common problems while running Semblans and their solutions:
+The goal of this page is to provide some troubleshooting guidance for commonly reported user errors. Although Semblans primarily utilizes local versions of its dependencies to maximize compatibility across machines, certain issues may arise, particularly during the Trinity step, that warrant some extra troubleshooting by the user. The following page documents common problems while running Semblans and their solutions:
 
 ## **'Can't locate URI/Escape.pm in @INC (you may need to install the URI::Escape module) ...'**
 
@@ -10,3 +10,5 @@ curl -L https://cpanmin.us | perl - App::cpanminus
 cpanm install DB_File
 cpanm install URI::Escape
 ```
+
+##  **
