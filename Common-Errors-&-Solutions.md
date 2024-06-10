@@ -2,7 +2,7 @@ The goal of this page is to provide some troubleshooting guidance for commonly r
 
 # **'Can't locate URI/Escape.pm in @INC (you may need to install the URI::Escape module) ...'**
 
-This error has been know to occur in Semblans' postprocessing phase, during the final prediction of coding regions and peptides. It arises when the program TransDecoder is unable to locate a non-standard Perl library called **URI::Escape**. Per the TransDecoder installation instructions, the user can enter the following into their terminal to install the library:
+This error sometimes occurs in Semblans' postprocessing phase, during the final prediction of coding regions and peptides. It arises when the program TransDecoder is unable to locate a non-standard Perl library called **URI::Escape**. Per the TransDecoder installation instructions, the user can enter the following into their terminal to install the library:
 ```
 curl -L https://cpanmin.us | perl - App::cpanminus
 cpanm install DB_File
