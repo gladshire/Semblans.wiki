@@ -16,9 +16,13 @@ cpanm install URI::Escape
 ```
 ## **Issues at Trinity stage**
 
-Issues are known to occasionally arise during the Trinity stage of Semblans. If your assembly run fails at this stage, we first recommend ensuring a working installation of Trinity's dependencies ([bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [jellyfish](https://genome.umd.edu/jellyfish.html), [salmon](https://salmon.readthedocs.io/en/latest/salmon.html), [samtools](http://www.htslib.org/)) on your system.
+Issues are known to occasionally arise during the Trinity stage of Semblans. If your assembly run fails at this stage, we first recommend installing Trinity on your system via a package manager such as `apt` or `homebrew`:
+```
+apt install trinityrnaseq
+```
+Generally, this also installs Trinity's dependencies, but make sure you have working installations of these ([bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [jellyfish](https://genome.umd.edu/jellyfish.html), [salmon](https://salmon.readthedocs.io/en/latest/salmon.html), [samtools](http://www.htslib.org/)) on their system as well.
 
-Proper installation of these packages typically fixes most issues. Further errors/solutions are listed below. If your problem does not appear here, please make an issue on this repository with your error output so that we can help solve it:
+This fixes most issues. Further errors/solutions are listed below:
 
 ### **Trinity unable to locate 'samtools', 'bowtie', or 'jellyfish', etc (CLUSTERS)**
 
@@ -29,3 +33,4 @@ module load bowtie
 module load jellyfish
 ...
 ```
+If your issue i
