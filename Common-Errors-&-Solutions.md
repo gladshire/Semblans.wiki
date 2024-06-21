@@ -14,7 +14,7 @@ curl -L https://cpanmin.us | perl - App::cpanminus
 cpanm install DB_File
 cpanm install URI::Escape
 ```
-## **Issues at Trinity stage
+## **Issues at Trinity stage**
 
 Issues are known to occasionally arise during the Trinity stage of Semblans. If your assembly run fails at this stage, we first recommend ensuring a working installation of Trinity's dependencies ([bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [jellyfish](https://genome.umd.edu/jellyfish.html), [salmon](https://salmon.readthedocs.io/en/latest/salmon.html), [samtools](http://www.htslib.org/)) on your system.
 
