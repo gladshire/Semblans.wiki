@@ -33,4 +33,4 @@ module load bowtie
 module load jellyfish
 ...
 ```
-If your issue i
+If your issue is not addressed by this list, we urge you to post an issue to this repository's page containing your error message so that we can help you troubleshoot.
