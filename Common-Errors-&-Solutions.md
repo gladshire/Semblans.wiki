@@ -20,7 +20,7 @@ Issues are known to occasionally arise during the Trinity stage of Semblans. If 
 ```
 apt install trinityrnaseq
 ```
-Generally, this also installs Trinity's dependencies, but make sure you have working installations of these ([bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [jellyfish](https://genome.umd.edu/jellyfish.html), [salmon](https://salmon.readthedocs.io/en/latest/salmon.html), [samtools](http://www.htslib.org/)) on their system as well.
+Generally, this also installs Trinity's dependencies, but make sure you have working installations of these ([bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [jellyfish](https://genome.umd.edu/jellyfish.html), [salmon](https://salmon.readthedocs.io/en/latest/salmon.html), [samtools](http://www.htslib.org/)) on your system as well.
 
 This fixes most issues. Further errors/solutions are listed below:
 
