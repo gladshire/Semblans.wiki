@@ -9,7 +9,7 @@ The goal of this page is to provide some troubleshooting guidance for commonly r
 ## **'Can't locate URI/Escape.pm in @INC (you may need to install the URI::Escape module) ...'**
 
 This error sometimes occurs in Semblans' postprocessing phase, during the final prediction of coding regions and peptides. It arises when the program TransDecoder is unable to locate a non-standard Perl library called **URI::Escape**. Per the TransDecoder installation instructions, the user can enter the following into their terminal to install the library:
-```
+```bash
 curl -L https://cpanmin.us | perl - App::cpanminus
 cpanm install DB_File
 cpanm install URI::Escape
@@ -17,17 +17,23 @@ cpanm install URI::Escape
 ## **Issues at Trinity stage**
 
 Issues are known to occasionally arise during the Trinity stage of Semblans. If your assembly run fails at this stage, we first recommend installing Trinity on your system via a package manager such as `apt` or `homebrew`:
-```
+```bash
 apt install trinityrnaseq
 ```
-Generally, this also installs Trinity's dependencies, but make sure you have working installations of these ([bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [jellyfish](https://genome.umd.edu/jellyfish.html), [salmon](https://salmon.readthedocs.io/en/latest/salmon.html), [samtools](http://www.htslib.org/)) on your system as well.
+Generally, this also installs Trinity's dependencies, but make sure you have working installations of:
+
+- [**bowtie2**](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
+- [**jellyfish**](https://genome.umd.edu/jellyfish.html)
+- [**salmon**](https://salmon.readthedocs.io/en/latest/salmon.html)
+- [**samtools**](http://www.htslib.org)
+- [**numpy**](https://numpy.org)
 
 This fixes most issues. Further errors/solutions are listed below:
 
 ### **Trinity unable to locate 'samtools', 'bowtie', or 'jellyfish', etc (CLUSTERS)**
 
 This error is known to occasionally occur on clusters, and typically results from the node not having access to these programs' binaries. This can usually be fixed by including the following lines in whatever script or bash interface used to submit the job to the cluster:
-```
+```bash
 module load samtools
 module load bowtie
 module load jellyfish
