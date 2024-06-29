@@ -6,6 +6,10 @@ The goal of this page is to provide some troubleshooting guidance for commonly r
 
 # List of Errors, Solutions
 
+## **'fatal error: rapidxml/rapidxml.hpp: No such file or directory' and other from-source installation issues**
+
+This error has been reported to occur during a from-scratch Semblans installation, and indicates a failure to install a dependency. First, try running `./install.sh` again, as this can sometimes be a one-off error stemming from a bad download of the dependency. If this does not solve the problem, try downloading Semblans from one of the pre-compiled releases on this repository.
+
 ## **'Can't locate URI/Escape.pm in @INC (you may need to install the URI::Escape module) ...'**
 
 This error sometimes occurs in Semblans' postprocessing phase, during the final prediction of coding regions and peptides. It arises when the program TransDecoder is unable to locate a non-standard Perl library called **URI::Escape**. Per the TransDecoder installation instructions, the user can enter the following into their terminal to install the library:
