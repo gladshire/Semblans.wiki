@@ -45,7 +45,7 @@ ARGUMENTS:
   -1/-2, --left/--right  Specifies simple mode.
                          Path to left/right read FASTQ(s) should follow the corresponding flags.
                          To specify multiple pairs of files, separate file paths with commas
-  -od, --output          Specifies path to where Semblans should place output files.
+  -o, --out-directory    Specifies path to where Semblans should place output files.
                          Directory must already exist
   -kdb, --kraken-db      Specifies which Kraken databases to use during removal of foreign reads.
                          To specify multiple databases, separate their paths with commas.
