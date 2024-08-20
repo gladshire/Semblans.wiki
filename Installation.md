@@ -1,6 +1,6 @@
 ## Installing Semblans
 
-There are two ways to install Semblans. The easiest way is to download the pre-built binaries [here](https://github.com/gladshire/Semblans/releases/tag/v1.0.0).
+The easiest way to install Semblans is to **download the latest the pre-built binaries [here](https://github.com/gladshire/Semblans/releases/tag/v1.0.1)**.
 
 Otherwise, if the user wishes build it from source, they can follow these steps:
 
